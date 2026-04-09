@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Appointment | Glam Nails</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  
+
+<header class="navbar">
+  <div class="logo">Glam Nails</div>
+</header>
+
+<section class="booking-container">
+
+  <button class="back-btn" onclick="goBack()">← Back</button>
+
+  <h1>Book Appointment</h1>
+
+  <!-- SERVICE CARD -->
+  <div class="card">
+    <h3>Select Services</h3>
+    <select id="mainService">
+      <option value="">Select Category</option>
+      <option value="manicure">Manicure</option>
+      <option value="pedicure">Pedicure</option>
+      <option value="nailart">Nail Art</option>
+    </select>
+    <select id="subService" style="display:none;"></select>
+    <button class="add-btn" onclick="addService()">Add Service</button>
+    <!-- Selected services always visible here -->
+    <div id="selectedServices" class="selected-list">No services added yet.</div>
+  </div>
+
+  <!-- DATE & TIME -->
+  <div class="card">
+    <h3>Select Date & Time</h3>
+    <input type="date" id="bookingDate" required>
+    <div class="time-picker">
+      <select id="hour"></select>
+      <select id="minute"></select>
+      <select id="ampm">
+        <option>AM</option>
+        <option>PM</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- DETAILS -->
+  <div class="card">
+    <h3>Your Details</h3>
+    <input type="text" id="userName" placeholder="Your Name" class="luxury-input" required>
+    <input type="tel" id="userPhone" placeholder="Phone Number" class="luxury-input" maxlength="10" required>
+    <div id="otpContainer" style="display:none; margin-top:10px;">
+      <input type="text" id="otpInput" placeholder="Enter OTP" class="luxury-input">
+      <button class="add-btn" onclick="verifyOtp()">Verify OTP</button>
+      <p id="otpMessage" class="otp-message"></p>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="card">
+    <h3>Order Summary</h3>
+    <div id="summary">No services selected yet.</div>
+  </div>
+
+  <!-- PAYMENT -->
+  <div class="card">
+    <h3>Advance Payment (₹200)</h3>
+    <div class="payment-cards">
+      <div class="payment-card" onclick="selectAdvance('upi')">UPI</div>
+      <div class="payment-card" onclick="selectAdvance('bank')">Bank Transfer</div>
+    </div>
+
+    <div id="remainingBox" style="display:none;">
+      <h4>Remaining Payment</h4>
+      <div class="payment-cards">
+        <div class="payment-card" onclick="selectRemaining('online')">Pay Online</div>
+        <div class="payment-card" onclick="selectRemaining('store')">Pay at Store</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="main-btn" id="confirmBtn" disabled onclick="submitBooking()">Book Now</button>
+
+</section>
+
+<!-- THANK YOU MODAL -->
+<div id="thankYouModal" class="modal">
+  <div class="modal-content">
+    <div class="checkmark">✔</div>
+    <h2>Thank you for booking!</h2>
+    <p>Your appointment has been confirmed.</p>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
